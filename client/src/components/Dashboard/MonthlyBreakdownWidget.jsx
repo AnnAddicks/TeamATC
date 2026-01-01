@@ -28,14 +28,26 @@ console.log("miles: " + props.miles);
         );
 
         //TODO this cannot be a constant string!
-        const now = new Date("December 17, 2025 03:24:00");
+        var cardYear = new Date().getFullYear();console.log("cardYear: " + cardYear);
+        if(props.month == "December" && new Date().getMonth() != 11)
+          cardYear = cardYear - 1;console.log("cardYear inside: " + cardYear);
+
+        var month = 11;  //December
+        if(props.month === "January") {
+          month = 0
+        }else if(props.month === "February") {
+          month = 1
+        }
+        const now = new Date(cardYear, month);console.log ("NOW: " + now);
+
+
         const start = new Date(now.getFullYear(), now.getMonth(), 1);
         const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
 
         // Filter to current month
         const monthActivities = (recentActivities || []).filter((a) => {
           const dt = a?.activityDateTime;
-          return dt instanceof Date && dt.getMonth == now.getMonth;//dt >= start && dt < end;
+          return dt instanceof Date && dt >= start && dt < end;
         });
 
         // Build users list from activities (docs include uid + displayName)
@@ -78,7 +90,7 @@ console.log("miles: " + props.miles);
   //TODO this cannot be a constant string!
   const now = new Date("December 1, 2025 03:24:00");
   const title = now.toLocaleString("default", { month: "long", year: "numeric" });
-console.log("about to return Monthly Breakdown card!");console.dir(props);
+
   return (
     <MonthlyBreakdownCard
       title={props.title}
