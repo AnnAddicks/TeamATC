@@ -7,7 +7,7 @@ import { withContext } from "../Auth/Session/Context";
 import { Container, Grid, Button } from '@material-ui/core';
 import { withStyles } from '@material-ui/core/styles';
 
-import MonthlyBreakdownCard from "./MonthlyBreakdownCard";
+
 import Util from "../Util/Util";
 
 const styles = theme => ({
@@ -79,51 +79,11 @@ class Admin extends React.Component {
     const { classes } = this.props;
     const message = this.props && this.props.location && this.props.location.state ? this.props.location.state.message : "";
 
+
     if (this.props.context.authUser && this.props.context.isAdmin) {
       return (
         <div className={classes.root}>
           <Container>
-            {/* Winter monthly cards */}
-            {this.state.loadingWinter ? (
-              <div>Loading winter monthly breakdowns…</div>
-            ) : this.state.loadError ? (
-              <div style={{ color: "red" }}>{this.state.loadError}</div>
-            ) : (
-              <Grid container spacing={2} style={{ marginTop: 12, marginBottom: 12 }}>
-                <Grid item xs={12} md={6} lg={4}>
-                  <MonthlyBreakdownCard
-                    title="December 2025"
-                    monthIndex={11}
-                    year={2025}
-                    users={this.state.users}
-                    activities={this.state.activities}
-                    monthGoal={{ type: "Swim", miles: 10 }}
-                  />
-                </Grid>
-
-                <Grid item xs={12} md={6} lg={4}>
-                  <MonthlyBreakdownCard
-                    title="January 2026"
-                    monthIndex={0}
-                    year={2026}
-                    users={this.state.users}
-                    activities={this.state.activities}
-                    monthGoal={{ type: "Bike", miles: 200 }}
-                  />
-                </Grid>
-
-                <Grid item xs={12} md={6} lg={4}>
-                  <MonthlyBreakdownCard
-                    title="February 2026"
-                    monthIndex={1}
-                    year={2026}
-                    users={this.state.users}
-                    activities={this.state.activities}
-                    monthGoal={{ type: "Run", miles: 75 }}
-                  />
-                </Grid>
-              </Grid>
-            )}
 
             {/* Existing Admin UI */}
             <Grid container>

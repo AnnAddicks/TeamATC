@@ -44,9 +44,10 @@ export default function MonthlyBreakdownCard({
 }) {
   const rows = useMemo(() => {
     const byUid = {};
-
+    
     // Ensure “lists everyone” even if they did nothing this month
     users.forEach((u) => {
+      console.log("user:" + u);
       if (!u?.uid) return;
       byUid[u.uid] = {
         uid: u.uid,
@@ -106,9 +107,9 @@ export default function MonthlyBreakdownCard({
 
     return {};
   };
-
+console.log("inside monthly Breakdown card");
   return (
-    <Card>
+    <Card style={{ height: '100%' }}>
       <CardContent>
         <Typography variant="h6">{title}</Typography>
 
@@ -121,10 +122,10 @@ export default function MonthlyBreakdownCard({
         <Table size="small">
           <TableHead>
             <TableRow>
-              <TableCell>Athlete</TableCell>
-              <TableCell align="right">Swim (mi)</TableCell>
-              <TableCell align="right">Bike (mi)</TableCell>
-              <TableCell align="right">Run (mi)</TableCell>
+              <TableCell style={{ fontWeight: "bold" }}>Athlete</TableCell>
+              <TableCell style={{ fontWeight: "bold" }} align="right">Swim (mi)</TableCell>
+              <TableCell style={{ fontWeight: "bold" }} align="right">Bike (mi)</TableCell>
+              <TableCell style={{ fontWeight: "bold" }} align="right">Run (mi)</TableCell>
             </TableRow>
           </TableHead>
 

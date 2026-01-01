@@ -15,6 +15,7 @@ import GoogleMapUser from './GoogleMap/GoogleMapUser';
 import ChallengeDB from '../Challenges/ChallengeDB';
 import UserWidget from "./UserWidget/UserWidget.jsx";
 import ActivityDB from "../Activity/ActivityDB";
+import MonthlyBreakdownWidget from "./MonthlyBreakdownWidget";
 
 const ResponsiveReactGridLayout = WidthProvider(Responsive);
 const originalLayouts = getFromLS("layouts") || {};
@@ -276,6 +277,29 @@ class DashboardBackend extends React.PureComponent {
                                         graphType="User"
                                         totals={userResults}
                                     />
+                                </div>
+                                <div key="13" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
+                                    <MonthlyBreakdownWidget 
+                                        title={'December'}
+                                        monthGoal="Swim"
+                                        miles="10"
+                                        month='December'/>
+                                </div>
+                                <div key="14" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
+                                    <MonthlyBreakdownWidget 
+                                        title={'January'}
+                                        monthGoal="Bike"
+                                        miles="200"
+                                        month='January'/>
+                                </div>
+                                <div key="15" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
+                                    <MonthlyBreakdownWidget 
+                                        title={'February'}
+                                        monthGoal="Run"
+                                        miles="75"
+                                        month='February'
+                                    />
+
                                 </div>
                                 
                         </ResponsiveReactGridLayout>

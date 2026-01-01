@@ -89,7 +89,7 @@
     "wp-start": "webpack --mode development",
     "wp-dev": "webpack-dev-server --open --config webpack.config.js",
     "wp-build": "webpack --mode production",
-    "start": "tslint --project tsconfig.json && react-scripts --max_old_space_size=4096 start",
+    "start":  "react-scripts --max_old_space_size=4096 start",
     "build": "tslint --project tsconfig.json && react-scripts --max_old_space_size=4096 build",
     "buildfunctions": "cd functions && tslint --project tsconfig.json && react-scripts --max_old_space_size=4096 build && cd ..",
     "test": "tslint --project tsconfig.json && react-scripts --max_old_space_size=4096 test",
