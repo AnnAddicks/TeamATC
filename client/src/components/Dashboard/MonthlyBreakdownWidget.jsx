@@ -28,10 +28,7 @@ console.log("miles: " + props.miles);
         );
 
         //TODO this cannot be a constant string!
-        const now = new Date();
-        if(props.month == 'December' && now.getMonth() != 11) {
-          now.setFullYear(now.getFullYear-1);
-        }
+        const now = new Date("December 17, 2025 03:24:00");
         const start = new Date(now.getFullYear(), now.getMonth(), 1);
         const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
 
@@ -78,16 +75,8 @@ console.log("miles: " + props.miles);
   if (loading) return <CircularProgress />;
   if (loadError) return <div>Error loading breakdown: {loadError}</div>;
 
-  
   //TODO this cannot be a constant string!
-  var thisYear = new Date().getFullYear();console.log("this year initial: " + thisYear)
-  if(props.month=="December" && new Date().getMonth() != "December"){
-    thisYear = new Date().getFullYear() -1;console.log("this year if: " + thisYear)
-  }
-
-  const now = new Date();
-  now.setMonth(props.month)
-  now.setFullYear(thisYear);
+  const now = new Date("December 1, 2025 03:24:00");
   const title = now.toLocaleString("default", { month: "long", year: "numeric" });
 console.log("about to return Monthly Breakdown card!");console.dir(props);
   return (
