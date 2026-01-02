@@ -30,6 +30,20 @@ class Util {
     });
 }
 
+static formatDate(monthString){
+  let month = 11;  //December
+  let year = new Date().getFullYear();
+  if(monthString === "January") {
+    month = 0
+  }else if(monthString === "February") {
+    month = 1
+  }
+  else{
+    year = year -1;
+  }
+  return new Date(year, month);
+}
+
   // Formats a display money field 
   static formatMoney = (amount, decimalCount = 2, decimal = ".", thousands = ",") => {
     try {

@@ -104,6 +104,59 @@ class ActivityDB {
         });
     }
 
+    // Get activities between two JS Date objects (inclusive start, exclusive end)
+static getBetweenDates = (startDate, endDate, resultLimit, startAfter, filterObj) => {
+  resultLimit = resultLimit || 100;
+
+  if (!(startDate instanceof Date) || !(endDate instanceof Date)) {
+    return Promise.reject(new Error("getBetweenDates requires startDate and endDate as JS Date objects"));
+  }
+
+  return new Promise((resolve, reject) => {
+    Util.promiseGetChallengeDBRefs()
+      .then((dbRefs) => {
+        const dbActivitiesRef = dbRefs.dbActivitiesRef;
+
+        let ref = dbActivitiesRef
+          .where("activityDateTime", ">=", startDate)
+          .where("activityDateTime", "<", endDate)
+          .orderBy("activityDateTime", "desc")
+          .limit(resultLimit);
+
+        // Optional extra equality filter (e.g., activityType == "Run")
+        if (filterObj && filterObj.filterName) {
+          ref = ref.where(filterObj.filterName, "==", filterObj.filterValue);
+        }
+
+        if (startAfter) {
+          ref = ref.startAfter(startAfter);
+        }
+
+        ref.get()
+          .then((querySnapshot) => {
+            const activities = [];
+            querySnapshot.forEach((doc) => {
+              const activity = doc.data();
+              activity.id = doc.id;
+              if (activity.activityDateTime && typeof activity.activityDateTime.toDate === "function") {
+                activity.activityDateTime = activity.activityDateTime.toDate();
+              }
+              activities.push(activity);
+            });
+
+            const lastDoc =
+              querySnapshot.docs && querySnapshot.docs.length
+                ? querySnapshot.docs[querySnapshot.docs.length - 1]
+                : null;
+
+            resolve({ activities, lastActivityDoc: lastDoc });
+          })
+          .catch(reject);
+      })
+      .catch(reject);
+  });
+};
+
     // Listener for all activities from firestore
     static listenAll = () => {
         // default ref gets all

@@ -2,15 +2,14 @@ import React, { useEffect, useState } from "react";
 import { CircularProgress } from "@material-ui/core";
 import MonthlyBreakdownCard from "./MonthlyBreakdownCard";
 import ActivityDB from "../Activity/ActivityDB"; // <-- adjust if needed
+import Util from "../Util/Util";
 
 export default function MonthlyBreakdownWidget(props) {
   const [users, setUsers] = useState([]);
   const [activities, setActivities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(null);
-console.log("title: " + props.title);
-console.log("monthGoal: " + props.monthGoal);
-console.log("miles: " + props.miles);
+
   useEffect(() => {
     let mounted = true;
 
@@ -22,10 +21,15 @@ console.log("miles: " + props.miles);
         // Pull a chunk of recent activities from the CURRENT challenge
         // ActivityDB resolves dbActivitiesRef via Util.promiseGetChallengeDBRefs()
         // and converts activityDateTime to a JS Date.
-        const { activities: recentActivities } = await ActivityDB.getFiltered(
+        /*const { activities: recentActivities } = await ActivityDB.getFiltered(
           null,
           2000 // bump if your club logs a lot; keep reasonable for performance
-        );
+        );*/
+        let queryDate = Util.formatDate(props.month);
+        const start1 = new Date(queryDate.getFullYear(), queryDate.getMonth(), 1);
+        const end1 = new Date(queryDate.getFullYear(), queryDate.getMonth() + 1, 1);
+
+        const { activities: recentActivities } = await ActivityDB.getBetweenDates(start1, end1, 5000);
 
         //TODO this cannot be a constant string!
         var cardYear = new Date().getFullYear();console.log("cardYear: " + cardYear);
@@ -64,7 +68,7 @@ console.log("miles: " + props.miles);
             }
         });
 
-        if (mounted) {console.log("mounted");
+        if (mounted) {
           setUsers(Object.values(userMap));
           setActivities(monthActivities);
           setLoading(false);
@@ -90,7 +94,7 @@ console.log("miles: " + props.miles);
   //TODO this cannot be a constant string!
   const now = new Date("December 1, 2025 03:24:00");
   const title = now.toLocaleString("default", { month: "long", year: "numeric" });
-
+ 
   return (
     <MonthlyBreakdownCard
       title={props.title}
