@@ -104,7 +104,7 @@ class ActivityDB {
         });
     }
 
-    // Get activities between two JS Date objects (inclusive start, exclusive end)
+// Get activities between two JS Date objects (inclusive start, exclusive end)
 static getBetweenDates = (startDate, endDate, resultLimit, startAfter, filterObj) => {
   resultLimit = resultLimit || 100;
 
@@ -115,7 +115,7 @@ static getBetweenDates = (startDate, endDate, resultLimit, startAfter, filterObj
   return new Promise((resolve, reject) => {
     Util.promiseGetChallengeDBRefs()
       .then((dbRefs) => {
-        const dbActivitiesRef = dbRefs.dbActivitiesRef;
+        const dbActivitiesRef = dbRefs.dbActivitiesRef; 
 
         let ref = dbActivitiesRef
           .where("activityDateTime", ">=", startDate)

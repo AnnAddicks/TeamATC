@@ -18,35 +18,12 @@ export default function MonthlyBreakdownWidget(props) {
         setLoading(true);
         setLoadError(null);
 
-        // Pull a chunk of recent activities from the CURRENT challenge
-        // ActivityDB resolves dbActivitiesRef via Util.promiseGetChallengeDBRefs()
-        // and converts activityDateTime to a JS Date.
-        /*const { activities: recentActivities } = await ActivityDB.getFiltered(
-          null,
-          2000 // bump if your club logs a lot; keep reasonable for performance
-        );*/
+
         let queryDate = Util.formatDate(props.month);
-        const start1 = new Date(queryDate.getFullYear(), queryDate.getMonth(), 1);
-        const end1 = new Date(queryDate.getFullYear(), queryDate.getMonth() + 1, 1);
+        const start = new Date(queryDate.getFullYear(), queryDate.getMonth(), 1);
+        const end= new Date(queryDate.getFullYear(), queryDate.getMonth() + 1, 1);
 
-        const { activities: recentActivities } = await ActivityDB.getBetweenDates(start1, end1, 5000);
-
-        //TODO this cannot be a constant string!
-        var cardYear = new Date().getFullYear();console.log("cardYear: " + cardYear);
-        if(props.month == "December" && new Date().getMonth() != 11)
-          cardYear = cardYear - 1;console.log("cardYear inside: " + cardYear);
-
-        var month = 11;  //December
-        if(props.month === "January") {
-          month = 0
-        }else if(props.month === "February") {
-          month = 1
-        }
-        const now = new Date(cardYear, month);console.log ("NOW: " + now);
-
-
-        const start = new Date(now.getFullYear(), now.getMonth(), 1);
-        const end = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+        const { activities: recentActivities } = await ActivityDB.getBetweenDates(start, end, 2000);
 
         // Filter to current month
         const monthActivities = (recentActivities || []).filter((a) => {
@@ -92,8 +69,8 @@ export default function MonthlyBreakdownWidget(props) {
   if (loadError) return <div>Error loading breakdown: {loadError}</div>;
 
   //TODO this cannot be a constant string!
-  const now = new Date("December 1, 2025 03:24:00");
-  const title = now.toLocaleString("default", { month: "long", year: "numeric" });
+  const now = Util.formatDate(props.month);
+  const title = props.month;
  
   return (
     <MonthlyBreakdownCard
