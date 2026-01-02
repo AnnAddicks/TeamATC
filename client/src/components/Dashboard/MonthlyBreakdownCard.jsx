@@ -44,10 +44,19 @@ export default function MonthlyBreakdownCard({
 }) {
   const rows = useMemo(() => {
     const byUid = {};
-    
+
+    // Determine which column to sort by for the month goal
+    const goalKey =
+      monthGoal?.type === "Swim"
+        ? "swim"
+        : monthGoal?.type === "Bike"
+        ? "bike"
+        : monthGoal?.type === "Run"
+        ? "run"
+        : "bike";
+
     // Ensure “lists everyone” even if they did nothing this month
     users.forEach((u) => {
-      console.log("user:" + u);
       if (!u?.uid) return;
       byUid[u.uid] = {
         uid: u.uid,
@@ -82,14 +91,38 @@ export default function MonthlyBreakdownCard({
       // ignore other activityType values
     });
 
-    // Alphabetical list
-    return Object.values(byUid).sort((a, b) =>
-      (a.displayName || "").localeCompare(b.displayName || "")
-    );
-  }, [users, activities, monthIndex, year]);
+    const rowRank = (r) => {
+      const hitAllThree =
+        r.swim >= allThreeGoal.swim &&
+        r.bike >= allThreeGoal.bike &&
+        r.run >= allThreeGoal.run;
+
+      if (hitAllThree) return 0; // yellow first
+
+      const hitMonthGoal =
+        (monthGoal?.type === "Swim" && r.swim >= monthGoal.miles) ||
+        (monthGoal?.type === "Bike" && r.bike >= monthGoal.miles) ||
+        (monthGoal?.type === "Run" && r.run >= monthGoal.miles);
+
+      if (hitMonthGoal) return 1; // green second
+      return 2; // everyone else
+    };
+
+    // Yellow -> Green -> Other, then sort by goal sport miles, then name
+    return Object.values(byUid).sort((a, b) => {
+      const ra = rowRank(a);
+      const rb = rowRank(b);
+      if (ra !== rb) return ra - rb;
+
+      const ga = Number(a[goalKey] || 0);
+      const gb = Number(b[goalKey] || 0);
+      if (ga !== gb) return gb - ga; // higher first
+
+      return (a.displayName || "").localeCompare(b.displayName || "");
+    });
+  }, [users, activities, monthIndex, year, monthGoal, allThreeGoal]);
 
   const getRowStyle = (r) => {
-    // Yellow if they hit ALL THREE thresholds in the same month
     const hitAllThree =
       r.swim >= allThreeGoal.swim &&
       r.bike >= allThreeGoal.bike &&
@@ -97,7 +130,6 @@ export default function MonthlyBreakdownCard({
 
     if (hitAllThree) return { backgroundColor: "#fff59d" }; // yellow
 
-    // Green if they hit that month’s specific goal
     const hitMonthGoal =
       (monthGoal?.type === "Swim" && r.swim >= monthGoal.miles) ||
       (monthGoal?.type === "Bike" && r.bike >= monthGoal.miles) ||
@@ -107,9 +139,17 @@ export default function MonthlyBreakdownCard({
 
     return {};
   };
-console.log("inside monthly Breakdown card");
+
+  // Display which field we are sorting by  
+  const headerLabel = (label) => {
+    if (monthGoal?.type === label) {
+      return `${label} (mi) ↓`;
+    }
+    return label;
+  };
+
   return (
-    <Card style={{ height: '100%' }}>
+    <Card style={{ height: "100%" }}>
       <CardContent>
         <Typography variant="h6">{title}</Typography>
 
@@ -123,9 +163,15 @@ console.log("inside monthly Breakdown card");
           <TableHead>
             <TableRow>
               <TableCell style={{ fontWeight: "bold" }}>Athlete</TableCell>
-              <TableCell style={{ fontWeight: "bold" }} align="right">Swim (mi)</TableCell>
-              <TableCell style={{ fontWeight: "bold" }} align="right">Bike (mi)</TableCell>
-              <TableCell style={{ fontWeight: "bold" }} align="right">Run (mi)</TableCell>
+              <TableCell style={{ fontWeight: "bold" }} align="right">
+                {headerLabel("Swim")} 
+              </TableCell>
+              <TableCell style={{ fontWeight: "bold" }} align="right">
+                {headerLabel("Bike")} 
+              </TableCell>
+              <TableCell style={{ fontWeight: "bold" }} align="right">
+                {headerLabel("Run")} 
+              </TableCell>
             </TableRow>
           </TableHead>
 
