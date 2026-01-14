@@ -70,7 +70,6 @@ export default function MonthlyBreakdownWidget(props) {
 
   //TODO this cannot be a constant string!
   const now = Util.formatDate(props.month);
-  const title = props.month;
  
   return (
     <MonthlyBreakdownCard

@@ -143,9 +143,9 @@ export default function MonthlyBreakdownCard({
   // Display which field we are sorting by  
   const headerLabel = (label) => {
     if (monthGoal?.type === label) {
-      return `${label} (mi) ↓`;
+      return `${label}(mi)↓`;
     }
-    return label;
+    return `${label}(mi)`;
   };
 
   return (
@@ -170,7 +170,7 @@ export default function MonthlyBreakdownCard({
                 {headerLabel("Bike")} 
               </TableCell>
               <TableCell style={{ fontWeight: "bold" }} align="right">
-                {headerLabel("Run")} 
+                {headerLabel("Run")}  
               </TableCell>
             </TableRow>
           </TableHead>

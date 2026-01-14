@@ -156,7 +156,7 @@ const GoogleMapUser = (props) => {
   if (props.challenge.isOther) {
     challengeMapIncludes += "Other ";
   }
-  console.log(`updatedResults: ${props.updatedResults}`);
+  
 
   return (
     <Card style={{ height: "100%" }}>
