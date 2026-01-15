@@ -1,7 +1,7 @@
 import * as functions from 'firebase-functions';
 import * as fs from "fs";
 
-let FUNCTIONS_CONFIG = functions.config().env;
+let FUNCTIONS_CONFIG = process.env.ENV; //functions.config().env; this is depricated
 
 // This is for running FB functions locally
 if (process.env.REACT_APP_RUN_FUNCTIONS_LOCALLY === 'local') {
@@ -13,12 +13,12 @@ if (process.env.REACT_APP_RUN_FUNCTIONS_LOCALLY === 'local') {
 }
 
 const APP_CONFIG = {
-    ORG : functions.config().env.app.org,
-    ENV : functions.config().env.app.env,
+    ORG : process.env.ENV.app.org,//functions.config().env.app.org,
+    ENV : process.env.ENV.app.env,//functions.config().env.app.env,
     CHALLENGEUID : ""    
 }
 
-const GOOGLE_API_KEY = functions.config().env.googleApiKey;
+const GOOGLE_API_KEY = process.env.ENV.googleApiKey;//functions.config().env.googleApiKey;
 // Set env vars
 const envSet = (org:string, env:string, challengeUid:string) => {
     APP_CONFIG.ORG = org;

@@ -1,7 +1,8 @@
 import * as functions from 'firebase-functions';
 import * as admin from 'firebase-admin';
 import { envSet, APP_CONFIG } from "./modules/FirebaseEnvironment";
-admin.initializeApp(functions.config().firebase);
+//admin.initializeApp(functions.config().firebase);
+admin.initializeApp();  // Can't deploy anything with functions.config(). anymore
 
 import { TeamUpdate } from "./modules/TeamUpdate";
 import { Leaderboard } from "./modules/Leaderboard";
