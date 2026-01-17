@@ -63,7 +63,7 @@ export default function MonthlyBreakdownWidget(props) {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [props.month]);
 
   if (loading) return <CircularProgress />;
   if (loadError) return <div>Error loading breakdown: {loadError}</div>;
