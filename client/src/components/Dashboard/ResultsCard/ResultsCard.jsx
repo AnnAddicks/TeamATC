@@ -31,7 +31,7 @@ const ResultsCard = (props) => {
         return (null);
     }
 
-    let teamTotals = props.teamTotals;
+    let teamTotals = props.teamTotals; console.log("team totals:");console.dir(teamTotals);
     let userTotals = props.userTotals;
     let onlyTeams = props.onlyTeams;
 
@@ -103,6 +103,10 @@ const ResultsCard = (props) => {
     
     //then only keep top 10
     sortedTotals = sortedTotals.slice(0, 10);
+
+    if(onlyTeams){
+        sortedTotals = sortedTotals.slice(0, 3); 
+    }
 
     return (
         <Card style={{ height: '100%' }}>
