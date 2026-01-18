@@ -31,7 +31,7 @@ const ResultsCard = (props) => {
         return (null);
     }
 
-    let teamTotals = props.teamTotals; console.log("team totals:");console.dir(teamTotals);
+    let teamTotals = props.teamTotals;
     let userTotals = props.userTotals;
     let onlyTeams = props.onlyTeams;
 
