@@ -4,6 +4,15 @@ import MonthlyBreakdownCard from "./MonthlyBreakdownCard";
 import ActivityDB from "../Activity/ActivityDB"; // <-- adjust if needed
 import Util from "../Util/Util";
 
+const toDateSafe = (x) => {
+  if (!x) return null;
+  if (x instanceof Date) return x;
+  if (typeof x.toDate === "function") return x.toDate(); // Firestore Timestamp
+  if (x.seconds) return new Date(x.seconds * 1000); // serialized Timestamp
+  if (typeof x === "string" || typeof x === "number") return new Date(x);
+  return new Date(x);
+};
+
 export default function MonthlyBreakdownWidget(props) {
   const [users, setUsers] = useState([]);
   const [activities, setActivities] = useState([]);
@@ -21,7 +30,18 @@ export default function MonthlyBreakdownWidget(props) {
 
         let queryDate = Util.formatDate(props.month);
         const start = new Date(queryDate.getFullYear(), queryDate.getMonth(), 1);
-        const end= new Date(queryDate.getFullYear(), queryDate.getMonth() + 1, 1);
+        let end = new Date(queryDate.getFullYear(), queryDate.getMonth() + 1, 1);
+
+        // If challengeEndDate is provided, use the minimum of month end or challenge end
+        if (props.challengeEndDate) {
+          const challengeEnd = toDateSafe(props.challengeEndDate);
+          if (challengeEnd && !isNaN(challengeEnd.getTime())) {
+            // Add 1 day to include the full challenge end date
+            const challengeEndPlusOne = new Date(challengeEnd.getTime() + 24 * 60 * 60 * 1000);
+            // Use whichever is later: normal month end or challenge end
+            end = challengeEndPlusOne > end ? challengeEndPlusOne : end;
+          }
+        }
 
         const { activities: recentActivities } = await ActivityDB.getBetweenDates(start, end, 2000);
 
@@ -63,7 +83,7 @@ export default function MonthlyBreakdownWidget(props) {
     return () => {
       mounted = false;
     };
-  }, [props.month]);
+  }, [props.month, props.challengeEndDate]);
 
   if (loading) return <CircularProgress />;
   if (loadError) return <div>Error loading breakdown: {loadError}</div>;

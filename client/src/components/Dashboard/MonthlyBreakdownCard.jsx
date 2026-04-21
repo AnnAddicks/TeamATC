@@ -150,7 +150,7 @@ export default function MonthlyBreakdownCard({
 
   return (
     <Card style={{ height: "100%" }}>
-      <CardContent>
+      <CardContent id="monthlyBreakdown{{tite}}" >
         <Typography variant="h6">{title}</Typography>
 
         <Typography variant="body2" style={{ marginBottom: 12 }}>

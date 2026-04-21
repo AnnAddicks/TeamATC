@@ -20,7 +20,7 @@ class ResultsDB {
                 const teamResults = [];
                 const userResults = [];
                 snap.forEach(doc => {
-                    const result = doc.data();
+                    const result = doc.data(); 
                     if (result.overallRecord) {
                         foundResults = true;
                         overallResults = result;

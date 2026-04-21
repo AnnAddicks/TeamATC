@@ -22,7 +22,7 @@ class ResultsDB {
 
             resultsRef.doc(challenge.id).get().then((doc) => {
                 //
-                if (doc.exists) {
+                if (doc.exists) { 
                     const allResults = doc.data() as AllResults;
                     const overallResults = allResults.overallResults;
                     const teamResults = allResults.teamResults;

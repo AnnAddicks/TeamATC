@@ -29,7 +29,7 @@ class Leaderboard {
                     console.log(`Nbr of Activities: ${activities.length}`);
                     const allResuts = this.totals(challenge, activities);
             
-                    // console.log(`Nbr Overall Activities: ${allResuts.overallResults.nbrActivities}`);
+                     console.log(`Nbr Overall Activities: ${allResuts.overallResults.nbrActivities}`);
                     // console.log(`Nbr Team Results: ${allResuts.userResults.length}`);
                     // console.log(`Nbr User Results: ${allResuts.teamResults.length}`);
 
