@@ -207,19 +207,7 @@ class DashboardBackend extends React.PureComponent {
                                 this.onLayoutChange(layout, layouts)
                             }
                         >
-                            {this.state.challenge && this.state.challenge.startCity ?
-                                <div key="11" className={this.props.width <= 600 ? classes.mobile : null} data-grid={{ w: 12, h: 14, x: 0, y: 0, minW: 6, minH: 11, maxW: 12, maxH: 18 }}>
-                                    <GoogleMapUser
-                                        challenge={this.state.challenge}
-                                        title={this.state.challenge.name}
-                                        start={this.state.challenge.startCity}
-                                        end={this.state.challenge.endCity}
-                                        waypoints={this.state.challenge.waypoints}
-                                        updatedResults={this.props.context.updatedResults}
-                                        results={{user: userResults, team: teamResults}}
-                                        endDate={this.state.challenge.endDate}
-                                        callbackParent={() => this.onChildChanged()} />
-                                </div> : <></>}
+                            
                                 <div key="12" className={this.props.width <= 600 ? classes.mobile : null} data-grid={{ w: 4, h: 4, x: 0, y: 1, minW: 3, minH: 4, maxW: 4, maxH: 5 }}>
                                     <UserWidget
                                         team={this.props.context.teamName}

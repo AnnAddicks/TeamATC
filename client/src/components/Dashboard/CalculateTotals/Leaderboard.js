@@ -209,10 +209,10 @@ class Leaderboard {
                 newResult.swimDurationTotal += durationInHours;
                 if( newResult.userRecord) {
                     //TODO Add the monthly amounts
-                    if (isSameMonth(newResult.activityDateTime, 11)){
+                    if (this.isSameMonth(newResult.activityDateTime, 11)){
                         newResult.decemberSwim += points;
                     }
-                    else if(isSameMonth(newResult.activityDateTime, 0)) {
+                    else if(this.isSameMonth(newResult.activityDateTime, 0)) {
                         newResult.januarySwim += points;
                     }
                     else{
@@ -228,10 +228,10 @@ class Leaderboard {
                 
                 if( newResult.userRecord) {
                     //TODO Add the monthly amounts
-                    if (isSameMonth(newResult.activityDateTime, 11)){
+                    if (this.isSameMonth(newResult.activityDateTime, 11)){
                         newResult.decemberBike += points;
                     }
-                    else if(isSameMonth(newResult.activityDateTime, 0)) {
+                    else if(this.isSameMonth(newResult.activityDateTime, 0)) {
                         newResult.januaryBike += points;
                     }
                     else{
@@ -247,10 +247,10 @@ class Leaderboard {
 
                 if( newResult.userRecord) {
                     //TODO Add the monthly amounts
-                    if (isSameMonth(newResult.activityDateTime, 11)){
+                    if (this.isSameMonth(newResult.activityDateTime, 11)){
                         newResult.decemberRun += points;
                     }
-                    else if(isSameMonth(newResult.activityDateTime, 0)) {
+                    else if(this.isSameMonth(newResult.activityDateTime, 0)) {
                         newResult.januaryRun += points;
                     }
                     else{
@@ -278,7 +278,7 @@ class Leaderboard {
     };
 
     static isSameMonth = (dateLike, monthIndex) => {
-    const d = toDateSafe(dateLike);
+    const d = this.toDateSafe(dateLike);
     if (!d || isNaN(d.getTime())) return false;
     return d.getMonth() === monthIndex
     };
