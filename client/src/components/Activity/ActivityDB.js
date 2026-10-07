@@ -107,7 +107,7 @@ class ActivityDB {
 // Get activities between two JS Date objects (inclusive start, exclusive end)
 static getBetweenDates = (startDate, endDate, resultLimit, startAfter, filterObj) => {
   resultLimit = resultLimit || 100;
-
+  console.log("start date: "+ startDate +  " \nEndDate: "+ endDate);
   if (!(startDate instanceof Date) || !(endDate instanceof Date)) {
     return Promise.reject(new Error("getBetweenDates requires startDate and endDate as JS Date objects"));
   }

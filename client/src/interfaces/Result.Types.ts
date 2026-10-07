@@ -21,6 +21,18 @@ type ResultType = {
     pointsTotal: number;
     rank: number;
     
+    decemberSwim: number;
+    decemberBike: number;
+    decemberRun: number;
+
+    januarySwim: number;
+    januaryBike: number;
+    januaryRun: number;
+    
+    februarySwim: number;
+    februaryBike: number;
+    februaryRun: number;
+
     bikeDistanceTotal: number;
     bikePointsTotal: number;
     bikeNbrActivities: number;

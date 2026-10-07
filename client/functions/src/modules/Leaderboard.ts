@@ -168,6 +168,11 @@ class Leaderboard {
 
         return points;
     }
+
+    private computeMonthlyTotal(){
+        
+    }
+
     // note : on a change the activity will not be the ACTUAL activity but a net of the old and the new in miles and duration
     private computeRecordTotals(challenge:Challenge, newResult:Result, activity:Activity, updateType: ActivityUpdateType):Result {
         // console.log("computeRecordTotals() started ...");
@@ -189,6 +194,9 @@ class Leaderboard {
                 newResult.durationTotal += durationInHours;
                 newResult.pointsTotal += points;
                 newResult.nbrActivities += 1;
+
+                //TODO Update the december, january, february swim, bike, and run totals
+
                 break;
             case ActivityUpdateType.update:
                 points = this.computePoints(distanceInMiles, activity.activityType);
@@ -201,6 +209,8 @@ class Leaderboard {
                 newResult.durationTotal += durationInHours;
                 newResult.pointsTotal += points;
                 newResult.nbrActivities = 0;
+
+                //TODO Update the december, january, february swim, bike, and run totals
                 break;
             case ActivityUpdateType.delete:
                 points = this.computePoints(distanceInMiles, activity.activityType);
@@ -218,6 +228,7 @@ class Leaderboard {
             default:
                 break;
         }
+        
         
         switch (activity.activityType) {
             case "Swim":

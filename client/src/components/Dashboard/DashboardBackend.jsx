@@ -294,7 +294,7 @@ class DashboardBackend extends React.PureComponent {
                                 </div>
                                 <div key="15" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
                                     <MonthlyBreakdownWidget
-                                        title={'February-March 1'}
+                                        title={'February'}
                                         monthGoal="Run"
                                         miles="75"
                                         month='February'

@@ -37,6 +37,19 @@ type ResultType = {
     swimPointsTotal: number;
     swimNbrActivities: number;
     swimDurationTotal: number;
+
+    decemberSwim: number;
+    decemberBike: number;
+    decemberRun: number;
+
+    januarySwim: number;
+    januaryBike: number;
+    januaryRun: number;
+    
+    februarySwim: number;
+    februaryBike: number;
+    februaryRun: number;
+    
     updateDateTime: Date;
 }
 

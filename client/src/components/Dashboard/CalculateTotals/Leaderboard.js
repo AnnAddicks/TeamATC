@@ -117,6 +117,7 @@ class Leaderboard {
 
         newResult = Leaderboard.computeRecordTotals(newResult, activity, updateType);
 
+
         // Updated the array of users results - each user has a record
         const newResultsArray = results;
         if (idx > -1) {       // Found, results for this oone so add to it
@@ -170,6 +171,7 @@ class Leaderboard {
                 newResult.durationTotal += durationInHours;
                 newResult.pointsTotal += points;
                 newResult.nbrActivities += 1;
+
                 break;
             case "update":
                 points = Leaderboard.computePoints(distanceInMiles, activity.activityType);
@@ -193,6 +195,7 @@ class Leaderboard {
                 newResult.durationTotal += durationInHours;
                 newResult.pointsTotal += points;
                 newResult.nbrActivities += nbrActivities;
+                
                 break;
             default:
                 break;
@@ -204,18 +207,56 @@ class Leaderboard {
                 newResult.swimNbrActivities += nbrActivities;
                 newResult.swimDistanceTotal += distanceInMiles;
                 newResult.swimDurationTotal += durationInHours;
+                if( newResult.userRecord) {
+                    //TODO Add the monthly amounts
+                    if (isSameMonth(newResult.activityDateTime, 11)){
+                        newResult.decemberSwim += points;
+                    }
+                    else if(isSameMonth(newResult.activityDateTime, 0)) {
+                        newResult.januarySwim += points;
+                    }
+                    else{
+                        newResult.februarySwim += points;
+                    }
+                }
                 break;
             case "Bike":    
                 newResult.bikePointsTotal += points;
                 newResult.bikeNbrActivities += nbrActivities;
                 newResult.bikeDistanceTotal += distanceInMiles;
                 newResult.bikeDurationTotal += durationInHours;
+                
+                if( newResult.userRecord) {
+                    //TODO Add the monthly amounts
+                    if (isSameMonth(newResult.activityDateTime, 11)){
+                        newResult.decemberBike += points;
+                    }
+                    else if(isSameMonth(newResult.activityDateTime, 0)) {
+                        newResult.januaryBike += points;
+                    }
+                    else{
+                        newResult.februaryBike += points;
+                    }
+                }
                 break;
             case "Run":
                 newResult.runPointsTotal += points;
                 newResult.runNbrActivities += nbrActivities;
                 newResult.runDistanceTotal += distanceInMiles;
                 newResult.runDurationTotal += durationInHours;
+
+                if( newResult.userRecord) {
+                    //TODO Add the monthly amounts
+                    if (isSameMonth(newResult.activityDateTime, 11)){
+                        newResult.decemberRun += points;
+                    }
+                    else if(isSameMonth(newResult.activityDateTime, 0)) {
+                        newResult.januaryRun += points;
+                    }
+                    else{
+                        newResult.februaryRun += points;
+                    }
+                }
                 break;
             default:
                 newResult.otherPointsTotal += points;
@@ -227,6 +268,21 @@ class Leaderboard {
 
         return newResult;
     }    
+    static toDateSafe = (x) => {
+        if (!x) return null;
+        if (x instanceof Date) return x;
+        if (typeof x.toDate === "function") return x.toDate(); // Firestore Timestamp
+        if (x.seconds) return new Date(x.seconds * 1000); // serialized Timestamp
+        if (typeof x === "string" || typeof x === "number") return new Date(x);
+        return new Date(x);
+    };
+
+    static isSameMonth = (dateLike, monthIndex) => {
+    const d = toDateSafe(dateLike);
+    if (!d || isNaN(d.getTime())) return false;
+    return d.getMonth() === monthIndex
+    };
+
 
 }//class
 

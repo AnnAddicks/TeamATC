@@ -35,6 +35,19 @@ class Result {
     swimPointsTotal: number;
     swimNbrActivities: number;
     swimDurationTotal: number;
+
+   /* decemberSwim: number;
+    decemberBike: number;
+    decemberRun: number;
+
+    januarySwim: number;
+    januaryBike: number;
+    januaryRun: number;
+    
+    februarySwim: number;
+    februaryBike: number;
+    februaryRun: number;*/
+
     updateDateTime: Date;
 
     constructor(challengeUid: string) {
@@ -76,6 +89,20 @@ class Result {
         this.swimPointsTotal = 0;
         this.swimNbrActivities = 0;
         this.swimDurationTotal = 0;
+        
+        /*this.decemberSwim = 0;
+        this.decemberBike = 0;
+        this.decemberRun = 0;
+
+        this.januarySwim = 0;
+        this.januaryBike = 0;
+        this.januaryRun = 0;
+        
+        this.februarySwim = 0;
+        this.februaryBike = 0;
+        this.februaryRun = 0;
+        */
+
         this.updateDateTime = new Date();   
     }
 }
