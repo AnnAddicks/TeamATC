@@ -14,7 +14,6 @@ import ActivityTypeBreakdown from "./Graphs/ActivityTypeBreakdown";
 import PointsBreakdownGraph from './Graphs/PointsBreakdown.jsx';
 import { Container, Grid, CircularProgress } from '@material-ui/core'
 import Util from "../Util/Util";
-import GoogleMap from './GoogleMap/GoogleMap';
 import TeamWidget from './TeamWidget/TeamWidget';
 import ChallengeDB from '../Challenges/ChallengeDB';
 import ActivityListener from "../Activity/ActivityListener";

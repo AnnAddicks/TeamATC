@@ -5,7 +5,6 @@ import { MuiPickersUtilsProvider, KeyboardDatePicker } from '@material-ui/picker
 import DateFnsUtils from '@date-io/date-fns';
 import LocationSearchBar from './LocationSearchBar';
 import Waypoints from './Waypoints';
-import SwimRoutePlanner from './SwimRoutePlanner';
 import AddIcon from "@material-ui/icons/Add";
 import { Fab } from "@material-ui/core";
 import moment from "moment";
@@ -326,7 +325,7 @@ const ChallengeForm = (props) => {
                     <LocationSearchBar value={challenge.endCity} title="End City" id="endCity" handleCityChange={handleEndCityChange} />
                     <Waypoints handleAddWaypoint={handleAddWaypoint} handleDelete={handleDelete} waypoints={challenge.waypoints} />
                     <br />
-                    <SwimRoutePlanner handleAddSwimRoute={handleAddSwimRoute} />
+                    
                     <br/>
                     <Divider />
                     <FormControl component="fieldset" className={classes.formControl}>

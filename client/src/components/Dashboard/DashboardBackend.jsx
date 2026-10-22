@@ -268,10 +268,11 @@ class DashboardBackend extends React.PureComponent {
                                 </div>
                                 <div key="13" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
                                     <MonthlyBreakdownWidget 
+                                        currentOverallResults={currentOverallResults}
                                         title={'December'}
                                         monthGoal="Swim"
                                         miles="10"
-                                        month='December'/>
+                                        month='December'/>console.log("December\n Current Overall Results:" + {currentOverallResults});
                                 </div>
                                 <div key="14" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
                                     <MonthlyBreakdownWidget 

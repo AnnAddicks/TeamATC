@@ -37,6 +37,7 @@ export default function MonthlyBreakdownCard({
   title,
   monthIndex, // Dec=11, Jan=0, Feb=1
   year,
+  currentOverallResults=[],
   users = [], // [{ uid, displayName }]
   activities = [],
   monthGoal, // { type: "Swim"|"Bike"|"Run", miles: number }
