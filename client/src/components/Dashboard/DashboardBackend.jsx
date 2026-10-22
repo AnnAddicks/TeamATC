@@ -187,6 +187,8 @@ class DashboardBackend extends React.PureComponent {
         });
 
         const currentOverallResults = overallResults && overallResults.length > 0 ? overallResults[0] : undefined;
+        console.log("currentOVerallResults from Dashboard Backend:");
+        console.dir(currentOverallResults);
         const currentUserResults = userResults.find(result => result.uid === this.props.context.uid);
         const currentTeamResults = teamResults.find(result => result.teamUid === this.props.context.teamUid);
         const myActivities = this.state.myActivities;
