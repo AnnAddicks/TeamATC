@@ -43,6 +43,8 @@ export default function MonthlyBreakdownCard({
   monthGoal, // { type: "Swim"|"Bike"|"Run", miles: number }
   allThreeGoal = { swim: 10, bike: 200, run: 75 },
 }) {
+  console.log("Month: " + monthIndex);
+  console.dir(currentOverallResults);
   const rows = useMemo(() => {
     const byUid = {};
 
