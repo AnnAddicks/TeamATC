@@ -6,15 +6,24 @@ import * as express from 'express';
 import { updateUserWithStrava } from "./updateUserWithStrava";
 import { refreshToken } from "./refreshToken";
 
+// Helper to get strava config from env vars or fallback to FUNCTIONS_CONFIG
+const getStravaConfig = () => ({
+    client_id: process.env.STRAVA_CLIENT_ID || FUNCTIONS_CONFIG?.strava?.client_id || '',
+    client_secret: process.env.STRAVA_CLIENT_SECRET || FUNCTIONS_CONFIG?.strava?.client_secret || '',
+    redirect_uri: process.env.STRAVA_REDIRECT_URI || FUNCTIONS_CONFIG?.strava?.redirect_uri || '',
+    callback_url: process.env.STRAVA_CALLBACK_URL || FUNCTIONS_CONFIG?.strava?.callback_url || ''
+});
+
 const app = express();
 app.get('/stravaauth', async (req:any, res:any) => {
     console.log(`called stravaSendAuthorizationRequest with environment ${req}`);
-    const redirectURL = req.query.redirect_uri ? req.query.redirect_uri : FUNCTIONS_CONFIG.strava.redirect_uri;
+    const stravaConfig = getStravaConfig();
+    const redirectURL = req.query.redirect_uri ? req.query.redirect_uri : stravaConfig.redirect_uri;
     console.log(`redirectURL: ${redirectURL}`)
-    console.log(`client_id: ${FUNCTIONS_CONFIG.strava.client_id}`)
-    
+    console.log(`client_id: ${stravaConfig.client_id}`)
+
     const params = {
-        client_id: FUNCTIONS_CONFIG.strava.client_id,
+        client_id: stravaConfig.client_id,
         redirect_uri: redirectURL,
         response_type: 'code',
         approval_prompt: "auto",
@@ -45,7 +54,7 @@ app.get('/stravaauth', async (req:any, res:any) => {
 exports.oauth = functions.https.onRequest(app);
 
 // This gets the token after the user has authorized the app to use strava
-exports.stravaGetToken = functions.https.onCall((req:any, context:any) => {
+exports.stravaGetToken = functions.runWith({ secrets: ["STRAVA_CLIENT_SECRET"] }).https.onCall((req:any, context:any) => {
     return new Promise((resolve, reject) => {
         console.log(`called stravaGetToken with request`);
         console.log(req);
@@ -58,21 +67,24 @@ exports.stravaGetToken = functions.https.onCall((req:any, context:any) => {
             reject(`Error in stravaGetToken - invalid parm - must provide code and uid`);
         }
 
+        const stravaConfig = getStravaConfig();
+        console.log(`stravaGetToken using client_id: ${stravaConfig.client_id}, client_secret length: ${stravaConfig.client_secret?.length || 0}, secret starts with: ${stravaConfig.client_secret?.substring(0, 4) || 'N/A'}`);
+
         const params = {
-            client_id: FUNCTIONS_CONFIG.strava.client_id,
-            client_secret: FUNCTIONS_CONFIG.strava.client_secret,
+            client_id: stravaConfig.client_id,
+            client_secret: stravaConfig.client_secret,
             code: code,
             grant_type: "authorization_code"
         };
 
-        const URIRequest = "https://www.strava.com/api/v3/oauth/token?" + 
+        const URIRequest = "https://www.strava.com/api/v3/oauth/token?" +
             `client_id=${params.client_id}` +
             `&client_secret=${params.client_secret}` +
             `&code=${params.code}` +
             `&grant_type=${params.grant_type}`
             ;
 
-        console.log(`URIRequest: ${URIRequest}`);
+        console.log(`URIRequest (without secret): https://www.strava.com/api/v3/oauth/token?client_id=${params.client_id}&client_secret=***&code=${params.code}&grant_type=${params.grant_type}`);
         axios.post(URIRequest).then((response:any) => {
             // console.log("Successfully sent strava token request.  response info");
 
@@ -104,9 +116,9 @@ exports.stravaGetToken = functions.https.onCall((req:any, context:any) => {
 });
 
 // refactored the code into separate file so I could share front and backend calling
-exports.stravaRefreshToken = functions.https.onCall(refreshToken);
+exports.stravaRefreshToken = functions.runWith({ secrets: ["STRAVA_CLIENT_SECRET"] }).https.onCall(refreshToken);
 
-exports.stravaDeauthorize = functions.https.onCall((req:any, context:any) => {
+exports.stravaDeauthorize = functions.runWith({ secrets: ["STRAVA_CLIENT_SECRET"] }).https.onCall((req:any, context:any) => {
     return new Promise((resolve, reject) => {
         console.log(`called stravaDeauthorize with request`);
         console.log(req);
@@ -119,10 +131,11 @@ exports.stravaDeauthorize = functions.https.onCall((req:any, context:any) => {
             reject(`Error in stravaDeauthorize - invalid parm - must provide uid and access_token`);
         }
 
+        const stravaConfig = getStravaConfig();
         console.log(`stravaDeauthorize access_token${access_token}, uid:${uid}`);
         const params = {
-            client_id: FUNCTIONS_CONFIG.strava.client_id,
-            client_secret: FUNCTIONS_CONFIG.strava.client_secret,
+            client_id: stravaConfig.client_id,
+            client_secret: stravaConfig.client_secret,
             access_token: access_token,
         };
 

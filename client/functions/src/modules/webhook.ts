@@ -63,11 +63,13 @@ app.post('/strava', async (req, res) => {
 
 app.get('/subscribe', (req, res) => {
         console.log(`Called webhooks subscribe`);
-        const callbackURL = req.query.callback_url ? req.query.callback_url : FUNCTIONS_CONFIG.strava.callback_url;
+        const callbackURL = req.query.callback_url
+            ? req.query.callback_url
+            : (process.env.STRAVA_CALLBACK_URL || FUNCTIONS_CONFIG?.strava?.callback_url || '');
 
         const params = {
-            client_id: FUNCTIONS_CONFIG.strava.client_id,
-            client_secret: FUNCTIONS_CONFIG.strava.client_secret,
+            client_id: process.env.STRAVA_CLIENT_ID || FUNCTIONS_CONFIG?.strava?.client_id || '',
+            client_secret: process.env.STRAVA_CLIENT_SECRET || FUNCTIONS_CONFIG?.strava?.client_secret || '',
             callback_url: callbackURL,
             verify_token: 'STRAVA',
         };

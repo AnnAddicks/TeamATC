@@ -11,7 +11,7 @@ class Leaderboard {
 
     public calculateLeaderboards(challenge: Challenge) {
         return new Promise<any>((resolve:any, reject:any) => {
-            // console.log("Leaderboard.calculateLeaderboards() started ...");
+             console.log("Leaderboard.calculateLeaderboards() started ...");
 
                 console.log(`Leaderboard.calculateLeaderboards(${challenge.id}) running ...`);
                 // get All Activities for challenge
@@ -169,8 +169,17 @@ class Leaderboard {
         return points;
     }
 
-    private computeMonthlyTotal(){
-        
+    private isSameMonth(activityDateTime: Date, monthIndex: number): boolean {
+        if (!activityDateTime) return false;
+        const activityMonth = activityDateTime.getMonth();
+        const activityDay = activityDateTime.getDate();
+
+        // Special case: March 1st counts as February (contest ends March 1)
+        if (monthIndex === 1 && activityMonth === 2 && activityDay === 1) {
+            return true;
+        }
+
+        return activityMonth === monthIndex;
     }
 
     // note : on a change the activity will not be the ACTUAL activity but a net of the old and the new in miles and duration
@@ -194,9 +203,6 @@ class Leaderboard {
                 newResult.durationTotal += durationInHours;
                 newResult.pointsTotal += points;
                 newResult.nbrActivities += 1;
-
-                //TODO Update the december, january, february swim, bike, and run totals
-
                 break;
             case ActivityUpdateType.update:
                 points = this.computePoints(distanceInMiles, activity.activityType);
@@ -209,8 +215,6 @@ class Leaderboard {
                 newResult.durationTotal += durationInHours;
                 newResult.pointsTotal += points;
                 newResult.nbrActivities = 0;
-
-                //TODO Update the december, january, february swim, bike, and run totals
                 break;
             case ActivityUpdateType.delete:
                 points = this.computePoints(distanceInMiles, activity.activityType);
@@ -236,18 +240,45 @@ class Leaderboard {
                 newResult.swimNbrActivities += nbrActivities;
                 newResult.swimDistanceTotal += distanceInMiles;
                 newResult.swimDurationTotal += durationInHours;
+                if (newResult.userRecord) {
+                    if (this.isSameMonth(activity.activityDateTime, 11)) {
+                        newResult.decemberSwim += distanceInMiles;
+                    } else if (this.isSameMonth(activity.activityDateTime, 0)) {
+                        newResult.januarySwim += distanceInMiles;
+                    } else if (this.isSameMonth(activity.activityDateTime, 1)) {
+                        newResult.februarySwim += distanceInMiles;
+                    }
+                }
                 break;
-            case "Bike":    
+            case "Bike":
                 newResult.bikePointsTotal += points;
                 newResult.bikeNbrActivities += nbrActivities;
                 newResult.bikeDistanceTotal += distanceInMiles;
                 newResult.bikeDurationTotal += durationInHours;
+                if (newResult.userRecord) {
+                    if (this.isSameMonth(activity.activityDateTime, 11)) {
+                        newResult.decemberBike += distanceInMiles;
+                    } else if (this.isSameMonth(activity.activityDateTime, 0)) {
+                        newResult.januaryBike += distanceInMiles;
+                    } else if (this.isSameMonth(activity.activityDateTime, 1)) {
+                        newResult.februaryBike += distanceInMiles;
+                    }
+                }
                 break;
             case "Run":
                 newResult.runPointsTotal += points;
                 newResult.runNbrActivities += nbrActivities;
                 newResult.runDistanceTotal += distanceInMiles;
                 newResult.runDurationTotal += durationInHours;
+                if (newResult.userRecord) {
+                    if (this.isSameMonth(activity.activityDateTime, 11)) {
+                        newResult.decemberRun += distanceInMiles;
+                    } else if (this.isSameMonth(activity.activityDateTime, 0)) {
+                        newResult.januaryRun += distanceInMiles;
+                    } else if (this.isSameMonth(activity.activityDateTime, 1)) {
+                        newResult.februaryRun += distanceInMiles;
+                    }
+                }
                 break;
             default:
                 newResult.otherPointsTotal += points;

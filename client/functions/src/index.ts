@@ -106,7 +106,7 @@ exports.listenAllActivityUpdates = functions.firestore
 });
 
 // Listen for changes in stravaevents
-exports.listenStravaEvents = functions.firestore
+exports.listenStravaEvents = functions.runWith({ secrets: ["STRAVA_CLIENT_SECRET"] }).firestore
     .document(`${APP_CONFIG.ORG}/${APP_CONFIG.ENV}/stravaevents/{stravaEventId}`)
     .onWrite((change, context) => {
         return new Promise((resolve, reject) => {

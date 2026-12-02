@@ -208,34 +208,32 @@ class Leaderboard {
                 newResult.swimDistanceTotal += distanceInMiles;
                 newResult.swimDurationTotal += durationInHours;
                 if( newResult.userRecord) {
-                    //TODO Add the monthly amounts
                     if (this.isSameMonth(newResult.activityDateTime, 11)){
-                        newResult.decemberSwim += points;
+                        newResult.decemberSwim += distanceInMiles;
                     }
                     else if(this.isSameMonth(newResult.activityDateTime, 0)) {
-                        newResult.januarySwim += points;
+                        newResult.januarySwim += distanceInMiles;
                     }
                     else{
-                        newResult.februarySwim += points;
+                        newResult.februarySwim += distanceInMiles;
                     }
                 }
                 break;
-            case "Bike":    
+            case "Bike":
                 newResult.bikePointsTotal += points;
                 newResult.bikeNbrActivities += nbrActivities;
                 newResult.bikeDistanceTotal += distanceInMiles;
                 newResult.bikeDurationTotal += durationInHours;
-                
+
                 if( newResult.userRecord) {
-                    //TODO Add the monthly amounts
                     if (this.isSameMonth(newResult.activityDateTime, 11)){
-                        newResult.decemberBike += points;
+                        newResult.decemberBike += distanceInMiles;
                     }
                     else if(this.isSameMonth(newResult.activityDateTime, 0)) {
-                        newResult.januaryBike += points;
+                        newResult.januaryBike += distanceInMiles;
                     }
                     else{
-                        newResult.februaryBike += points;
+                        newResult.februaryBike += distanceInMiles;
                     }
                 }
                 break;
@@ -246,15 +244,14 @@ class Leaderboard {
                 newResult.runDurationTotal += durationInHours;
 
                 if( newResult.userRecord) {
-                    //TODO Add the monthly amounts
                     if (this.isSameMonth(newResult.activityDateTime, 11)){
-                        newResult.decemberRun += points;
+                        newResult.decemberRun += distanceInMiles;
                     }
                     else if(this.isSameMonth(newResult.activityDateTime, 0)) {
-                        newResult.januaryRun += points;
+                        newResult.januaryRun += distanceInMiles;
                     }
                     else{
-                        newResult.februaryRun += points;
+                        newResult.februaryRun += distanceInMiles;
                     }
                 }
                 break;
@@ -278,9 +275,18 @@ class Leaderboard {
     };
 
     static isSameMonth = (dateLike, monthIndex) => {
-    const d = this.toDateSafe(dateLike);
-    if (!d || isNaN(d.getTime())) return false;
-    return d.getMonth() === monthIndex
+        const d = this.toDateSafe(dateLike);
+        if (!d || isNaN(d.getTime())) return false;
+
+        const activityMonth = d.getMonth();
+        const activityDay = d.getDate();
+
+        // Special case: March 1st counts as February (contest ends March 1)
+        if (monthIndex === 1 && activityMonth === 2 && activityDay === 1) {
+            return true;
+        }
+
+        return activityMonth === monthIndex;
     };
 
 

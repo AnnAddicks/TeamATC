@@ -153,6 +153,9 @@ class DashboardBackend extends React.PureComponent {
         if (!this.props.context || !this.props.context.results) {
             return (<Grid container style={{ marginTop: '10px' }} justify="center"><CircularProgress /> <p>Loading ...</p> </Grid>)
         }
+        //TODO Pass the data from this.props.context.results to MonthlyBreakdown.  Then if it is a user record check their month setting for swim bike and run.
+        console.log("this.props.context.results:");
+        console.dir(this.props.context.results);
         // const overallResults = this.state.totals.filter(total => total.overallRecord);
         // const teamResults = this.state.totals.filter(total => total.teamRecord);
         // const userResults = this.state.totals.filter(total => total.userRecord);
@@ -187,11 +190,10 @@ class DashboardBackend extends React.PureComponent {
         });
 
         const currentOverallResults = overallResults && overallResults.length > 0 ? overallResults[0] : undefined;
-        console.log("currentOVerallResults from Dashboard Backend:");
-        console.dir(currentOverallResults);
         const currentUserResults = userResults.find(result => result.uid === this.props.context.uid);
         const currentTeamResults = teamResults.find(result => result.teamUid === this.props.context.teamUid);
         const myActivities = this.state.myActivities;
+       
 
         if (this.props.context.uid && this.state.challenge.id) {
             return (
@@ -270,7 +272,7 @@ class DashboardBackend extends React.PureComponent {
                                 </div>
                                 <div key="13" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
                                     <MonthlyBreakdownWidget 
-                                        currentOverallResults={currentOverallResults}
+                                        currentOverallResults={this.props.context.results}
                                         title={'December'}
                                         monthGoal="Swim"
                                         miles="10"
@@ -278,6 +280,7 @@ class DashboardBackend extends React.PureComponent {
                                 </div>
                                 <div key="14" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
                                     <MonthlyBreakdownWidget 
+                                        currentOverallResults={this.props.context.results}
                                         title={'January'}
                                         monthGoal="Bike"
                                         miles="200"
@@ -285,6 +288,7 @@ class DashboardBackend extends React.PureComponent {
                                 </div>
                                 <div key="15" data-grid={{ w: 4, h: 8, x: 8, y: 1, minW: 3, minH: 6 }}>
                                     <MonthlyBreakdownWidget
+                                        currentOverallResults={this.props.context.results}
                                         title={'February'}
                                         monthGoal="Run"
                                         miles="75"

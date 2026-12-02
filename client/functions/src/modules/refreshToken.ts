@@ -23,9 +23,10 @@ const refreshToken = ((req: any) => {
             reject(`Error in stravaRefreshToken - invalid parm - must provide uid and refresh_token`);
         }
 
+        // Use env vars with fallback to FUNCTIONS_CONFIG
         const params = {
-            client_id: FUNCTIONS_CONFIG.strava.client_id,
-            client_secret: FUNCTIONS_CONFIG.strava.client_secret,
+            client_id: process.env.STRAVA_CLIENT_ID || FUNCTIONS_CONFIG?.strava?.client_id || '',
+            client_secret: process.env.STRAVA_CLIENT_SECRET || FUNCTIONS_CONFIG?.strava?.client_secret || '',
             refresh_token: refresh_token,
             grant_type: "refresh_token"
         };

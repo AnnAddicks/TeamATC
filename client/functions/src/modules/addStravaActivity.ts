@@ -1,14 +1,55 @@
+import * as admin from 'firebase-admin';
+import { APP_CONFIG } from "./FirebaseEnvironment";
 import { ChallengeDB } from "./db/ChallengeDB";
-import { Challenge } from "./Interfaces/Challenge"; 
+import { Challenge } from "./Interfaces/Challenge";
 import { Activity } from './interfaces/Activity';
 import { User } from './interfaces/User';
 import ActivityDB from './db/ActivityDB';
+
+// Helper to fetch fresh user data if team info is missing
+const fetchUserTeamInfo = async (userId: string): Promise<{teamUid: string | null, teamName: string}> => {
+    try {
+        const userDoc = await admin.firestore()
+            .collection(APP_CONFIG.ORG)
+            .doc(APP_CONFIG.ENV)
+            .collection("users")
+            .doc(userId)
+            .get();
+
+        if (userDoc.exists) {
+            const userData = userDoc.data();
+            return {
+                teamUid: userData?.teamUid || null,
+                teamName: userData?.teamName || ""
+            };
+        }
+    } catch (err) {
+        console.error(`Error fetching fresh user team info: ${err}`);
+    }
+    return { teamUid: null, teamName: "" };
+};
 
 // ===============================================================
 // Local - non-exported functions
 // ===============================================================
 const addStravaActivity = ((user: User, stravaActivity: any) => {
-    return new Promise((resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
+
+        // Check if team info is missing and fetch fresh data if needed
+        let teamUid = user.teamUid;
+        let teamName = user.teamName;
+
+        if (!teamUid || !teamName) {
+            console.log(`WARNING: User ${user.displayName} (${user.id}) has missing team info. teamUid: ${teamUid}, teamName: ${teamName}. Fetching fresh user data...`);
+            const freshTeamInfo = await fetchUserTeamInfo(user.id);
+            if (freshTeamInfo.teamUid) {
+                teamUid = freshTeamInfo.teamUid;
+                teamName = freshTeamInfo.teamName;
+                console.log(`SUCCESS: Retrieved fresh team info for user ${user.displayName}: teamUid: ${teamUid}, teamName: ${teamName}`);
+            } else {
+                console.log(`WARNING: Could not find team info for user ${user.displayName} (${user.id}). Activity will be saved without team.`);
+            }
+        }
 
         let stravaActivityDistanceUnits = "Miles";
         let stravaActivityDistance = 0.0;
@@ -74,8 +115,8 @@ const addStravaActivity = ((user: User, stravaActivity: any) => {
             email: user.email ? user.email : "",
             stravaActivity : true,
             stravaActivityId : stravaActivity.id,
-            teamName: user.teamName ? user.teamName : "",
-            teamUid: user.teamUid ? user.teamUid : null,
+            teamName: teamName ? teamName : "",
+            teamUid: teamUid ? teamUid : null,
             uid: user.id
         }
 
