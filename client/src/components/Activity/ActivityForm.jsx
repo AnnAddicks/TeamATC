@@ -34,6 +34,7 @@ import ActivityDB from "./ActivityDB"
 import UserDB from "../User/UserDB"
 import ChallengeDB from "../Challenges/ChallengeDB"
 import FitActivity from "./FitActivity.js"
+import GpxActivity from "./GpxActivity.js"
 
 
 const INITIAL_STATE = {
@@ -269,22 +270,36 @@ class ActivityForm extends React.Component {
 
         if (event.target.files.length > 0) {
             console.log(event.target.files[0]);
-            let fitFileToUpload = event.target.files[0];
+            let fileToUpload = event.target.files[0];
 
-            // Make sure its file type === fit
-            let fileExt = fitFileToUpload.name.split('.').pop()
-            if (!fileExt || fileExt.toLowerCase() !== "fit") {
-                this.setState({ message: `Error - File MUST be of type ".fit"` });
+            // Check file type
+            let fileExt = fileToUpload.name.split('.').pop().toLowerCase();
+            if (!fileExt || (fileExt !== "fit" && fileExt !== "gpx")) {
+                this.setState({ message: `Error - File MUST be of type ".fit" or ".gpx"` });
                 return;
             }
 
-            console.log(`Uploading file ${fitFileToUpload.name}... `);
-            let fitData = new FitActivity(fitFileToUpload);
-            fitData.processFitFile().then(activity => {
+            console.log(`Uploading file ${fileToUpload.name}... `);
+
+            // Route to appropriate parser based on file extension
+            let parsePromise;
+            let fileType;
+
+            if (fileExt === "fit") {
+                let fitData = new FitActivity(fileToUpload);
+                parsePromise = fitData.processFitFile();
+                fileType = "FIT";
+            } else {
+                let gpxData = new GpxActivity(fileToUpload);
+                parsePromise = gpxData.processGpxFile();
+                fileType = "GPX";
+            }
+
+            parsePromise.then(activity => {
                 // add the additional fields from state/props
                 this.setState((prevState) => ({
-                    activity: {                   
-                        ...prevState.activity,  
+                    activity: {
+                        ...prevState.activity,
                         activityName: activity.activityName,
                         activityDateTime: activity.activityDateTime,
                         activityType: activity.activityType,
@@ -292,7 +307,7 @@ class ActivityForm extends React.Component {
                         displayName: this.props.context.displayName,
                         distance: activity.distance,
                         distanceUnits: activity.distanceUnits,
-                        duration: activity.duration,      
+                        duration: activity.duration,
                         email: this.props.context.authUser.email,
                         stravaActivity: false,
                         stravaActivityId: "",
@@ -301,10 +316,10 @@ class ActivityForm extends React.Component {
                         uid: this.props.context.authUser.uid,
                     },
                     dateTimeString: activity.activityDateTimeString,
-                    message: `Uploaded FIT file, make any changes and hit <CREATE> to save`
-                    }), () => this.enableButton());    
+                    message: `Uploaded ${fileType} file, make any changes and hit <CREATE> to save`
+                    }), () => this.enableButton());
             }).catch(err => {
-                this.setState({ message: `Error processing fit file ${err}` });
+                this.setState({ message: `Error processing ${fileType} file: ${err}` });
                 return;
             });
         }
@@ -707,6 +722,7 @@ class ActivityForm extends React.Component {
                                             id="file"
                                             name="file"
                                             type="file"
+                                            accept=".fit,.gpx"
                                             onChange={this.fitFileChange}
                                             style={{ display: 'none' }}
                                         />
@@ -716,7 +732,7 @@ class ActivityForm extends React.Component {
                                             component="span"
                                             aria-label="add"
                                             variant="extended">
-                                            <AddIcon /> Upload FIT File
+                                            <AddIcon /> Upload FIT/GPX File
                                     </Fab>
                                     </label>
                                 </CardActions>
